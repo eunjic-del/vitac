@@ -73,16 +73,91 @@
       font-size: 0.85rem;
       color: #999;
     }
+
+    h1 {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+    }
+
+    h1:hover {
+      transform: scale(1.05);
+    }
+
+    h1:active {
+      transform: scale(0.97);
+    }
+
+    .confetti-piece {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confetti-burst var(--duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes confetti-burst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      60% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3);
+      }
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="icon">🍊</div>
-    <h1>비타민 C 효능</h1>
+    <h1 id="vitac-title">비타민 C 효능</h1>
     <p class="description">
       비타민 C는 강력한 <span class="highlight">항산화 작용</span>으로 면역력을 높이고, 콜라겐 합성을 도와 피부 건강을 지키며, 철분 흡수를 촉진하는 필수 영양소입니다.
     </p>
     <footer>&copy; 2026 Vitamin C Info</footer>
   </div>
+
+  <script>
+    const FRUITS = ['🍊', '🍋', '🍓', '🍇', '🍉', '🍑', '🍒', '🫐', '🥝', '🍎', '🍌', '🍍'];
+    const PIECE_COUNT = 40;
+
+    document.getElementById('vitac-title').addEventListener('click', function (e) {
+      var rect = this.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+
+      for (var i = 0; i < PIECE_COUNT; i++) {
+        var el = document.createElement('span');
+        el.className = 'confetti-piece';
+        el.textContent = FRUITS[Math.floor(Math.random() * FRUITS.length)];
+
+        var angle = (Math.PI * 2 * i) / PIECE_COUNT + (Math.random() - 0.5) * 0.5;
+        var distance = 120 + Math.random() * 260;
+        var tx = Math.cos(angle) * distance;
+        var ty = Math.sin(angle) * distance - 80;
+        var rot = (Math.random() - 0.5) * 720;
+        var duration = 1.0 + Math.random() * 0.8;
+
+        el.style.left = cx + 'px';
+        el.style.top = cy + 'px';
+        el.style.fontSize = (1.4 + Math.random() * 1.6) + 'rem';
+        el.style.setProperty('--tx', tx + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+        el.style.setProperty('--duration', duration + 's');
+        el.style.animationDelay = (Math.random() * 0.15) + 's';
+
+        document.body.appendChild(el);
+
+        (function (elem, dur) {
+          setTimeout(function () { elem.remove(); }, (dur + 0.15) * 1000);
+        })(el, duration);
+      }
+    });
+  </script>
 </body>
 </html>
