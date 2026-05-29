@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>비타민 C 효능</title>
+  <style>
+    /* ── CSS Variables (Light / Dark) ── */
+    :root {
+      --bg-gradient-1: #ffebee;
+      --bg-gradient-2: #ffcdd2;
+      --bg-gradient-3: #ef9a9a;
+      --card-bg: #ffffff;
+      --card-shadow: rgba(255, 152, 0, 0.15);
+      --text-primary: #333333;
+      --text-secondary: #666666;
+      --text-muted: #999999;
+      --accent: #e65100;
+      --accent-light: #ff6d00;
+      --accent-glow: rgba(255, 109, 0, 0.12);
+      --bar-bg: #f5f5f5;
+      --input-bg: #fafafa;
+      --input-border: #ddd;
+      --nav-bg: rgba(255, 255, 255, 0.85);
+      --section-alt-bg: rgba(255, 245, 230, 0.5);
+      --quiz-option-bg: #fff8f0;
+      --quiz-correct: #2e7d32;
+      --quiz-wrong: #c62828;
+      --footer-bg: rgba(0,0,0,0.03);
+    }
+
+    [data-theme="dark"] {
+      --bg-gradient-1: #4a0000;
+      --bg-gradient-2: #3b0000;
+      --bg-gradient-3: #2d0000;
+      --card-bg: #1e1e30;
+      --card-shadow: rgba(0, 0, 0, 0.4);
+      --text-primary: #e0e0e0;
+      --text-secondary: #b0b0b0;
+      --text-muted: #777777;
+      --accent: #ffab40;
+      --accent-light: #ffd180;
+      --accent-glow: rgba(255, 171, 64, 0.15);
+      --bar-bg: #2a2a40;
+      --input-bg: #2a2a40;
+      --input-border: #444;
+      --nav-bg: rgba(30, 30, 48, 0.92);
+      --section-alt-bg: rgba(30, 30, 48, 0.5);
+      --quiz-option-bg: #252540;
+      --quiz-correct: #66bb6a;
+      --quiz-wrong: #ef5350;
+      --footer-bg: rgba(255,255,255,0.03);
+    }
+
+    /* ── Reset & Base ── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-primary);
+      transition: background 0.4s, color 0.3s;
+    }
+
+    /* ── Top Navigation ── */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 28px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: background 0.3s;
+    }
+
+    .nav-logo { font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-controls { display: flex; gap: 8px; align-items: center; }
+
+    .nav-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Section Base ── */
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 20px 60px;
+    }
+
+    section:nth-child(even) { background: var(--section-alt-bg); }
+
+    .section-inner {
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px var(--card-shadow);
+      padding: 52px 44px;
+      max-width: 720px;
+      width: 100%;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Hero Section ── */
+    #hero { text-align: center; }
+
+    .hero-icon { font-size: 72px; margin-bottom: 20px; }
+
+    .hero-title {
+      font-size: 2.2rem;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, color 0.3s;
+      margin-bottom: 28px;
+    }
+    .hero-title:hover { transform: scale(1.05); }
+    .hero-title:active { transform: scale(0.97); }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .highlight { color: var(--accent-light); font-weight: 700; }
+
+    .scroll-hint {
+      margin-top: 36px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── Benefits Section ── */
+    .section-title {
+      font-size: 1.6rem;
+      color: var(--accent);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .benefit-card {
+      background: var(--accent-glow);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px var(--card-shadow);
+    }
+
+    .benefit-icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .benefit-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .benefit-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── Food Ranking Section ── */
+    .ranking-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .ranking-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ranking-emoji { font-size: 2rem; min-width: 40px; text-align: center; }
+
+    .ranking-info { flex: 1; }
+    .ranking-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .ranking-bar-bg {
+      height: 22px;
+      background: var(--bar-bg);
+      border-radius: 11px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ranking-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 11px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .ranking-value {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 70px;
+      text-align: right;
+    }
+
+    /* ── Calculator Section ── */
+    .calc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .calc-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    .calc-field { flex: 1; }
+
+    .calc-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .calc-input, .calc-select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--input-border);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .calc-input:focus, .calc-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .calc-btn {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+    .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--card-shadow); }
+    .calc-btn:active { transform: translateY(0); }
+
+    .calc-result {
+      display: none;
+      margin-top: 16px;
+      padding: 24px;
+      background: var(--accent-glow);
+      border-radius: 16px;
+      text-align: center;
+    }
+    .calc-result.show { display: block; animation: fadeIn 0.5s ease-out; }
+
+    .calc-result-value {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .calc-result-unit {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .calc-result-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── Quiz Section ── */
+    .quiz-progress {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+
+    .quiz-option {
+      padding: 14px 18px;
+      background: var(--quiz-option-bg);
+      border: 2px solid var(--input-border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      transition: all 0.2s;
+      text-align: left;
+      font-family: inherit;
+      font-weight: 500;
+      width: 100%;
+    }
+    .quiz-option:hover { border-color: var(--accent); background: var(--accent-glow); }
+    .quiz-option.correct { border-color: var(--quiz-correct); background: rgba(46,125,50,0.1); color: var(--quiz-correct); }
+    .quiz-option.wrong { border-color: var(--quiz-wrong); background: rgba(198,40,40,0.1); color: var(--quiz-wrong); }
+    .quiz-option.disabled { pointer-events: none; opacity: 0.7; }
+    .quiz-option.disabled.correct { opacity: 1; }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      text-align: center;
+      font-weight: 600;
+    }
+    .quiz-feedback.show { display: block; animation: fadeIn 0.4s; }
+    .quiz-feedback.correct-fb { background: rgba(46,125,50,0.1); color: var(--quiz-correct); }
+    .quiz-feedback.wrong-fb { background: rgba(198,40,40,0.1); color: var(--quiz-wrong); }
+
+    .quiz-next {
+      display: none;
+      margin: 18px auto 0;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s;
+    }
+    .quiz-next.show { display: block; }
+    .quiz-next:hover { transform: translateY(-2px); }
+
+    .quiz-result {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .quiz-result.show { display: block; animation: fadeIn 0.5s; }
+    .quiz-result-emoji { font-size: 4rem; margin-bottom: 16px; }
+    .quiz-result-score { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .quiz-result-text { font-size: 1rem; color: var(--text-secondary); margin-bottom: 20px; }
+
+    .quiz-restart {
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--footer-bg);
+    }
+
+    /* ── Confetti ── */
+    .confetti-piece {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confetti-burst var(--duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes confetti-burst {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      60% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .top-nav { padding: 10px 16px; }
+      .nav-links { display: none; }
+      .section-inner { padding: 36px 22px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .calc-row { flex-direction: column; }
+      .hero-title { font-size: 1.7rem; }
+      .section-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="top-nav">
+    <span class="nav-logo">🍊 VitaC</span>
+    <div class="nav-links">
+      <a href="#hero" data-i18n="nav.home">홈</a>
+      <a href="#benefits" data-i18n="nav.benefits">효능</a>
+      <a href="#ranking" data-i18n="nav.ranking">식품 랭킹</a>
+      <a href="#calculator" data-i18n="nav.calculator">계산기</a>
+      <a href="#quiz" data-i18n="nav.quiz">퀴즈</a>
+    </div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="lang-toggle" aria-label="Toggle language">EN</button>
+      <button class="nav-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ── 1. Hero ── -->
+  <section id="hero">
+    <div class="section-inner reveal">
+      <div class="hero-icon">🍊</div>
+      <h1 class="hero-title" id="vitac-title" data-i18n="hero.title">비타민 C 효능</h1>
+      <p class="hero-desc">
+        <span data-i18n="hero.desc">비타민 C는 강력한 <span class="highlight">항산화 작용</span>으로 면역력을 높이고, 콜라겐 합성을 도와 피부 건강을 지키며, 철분 흡수를 촉진하는 필수 영양소입니다.</span>
+      </p>
+      <p class="scroll-hint" data-i18n="hero.scroll">↓ 아래로 스크롤하여 더 알아보세요</p>
+    </div>
+  </section>
+
+  <!-- ── 2. Benefits (Scroll Sections) ── -->
+  <section id="benefits">
+    <div class="section-inner reveal">
+      <h2 class="section-title" data-i18n="benefits.title">🛡️ 비타민 C의 주요 효능</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🛡️</div>
+          <div class="benefit-name" data-i18n="benefits.immunity.name">면역력 강화</div>
+          <div class="benefit-desc" data-i18n="benefits.immunity.desc">백혈구의 기능을 활성화하여 감기와 감염으로부터 몸을 보호합니다.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✨</div>
+          <div class="benefit-name" data-i18n="benefits.skin.name">피부 건강</div>
+          <div class="benefit-desc" data-i18n="benefits.skin.desc">콜라겐 합성을 촉진하여 탄력 있고 건강한 피부를 유지합니다.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🧬</div>
+          <div class="benefit-name" data-i18n="benefits.antioxidant.name">항산화 작용</div>
+          <div class="benefit-desc" data-i18n="benefits.antioxidant.desc">활성산소를 제거하여 세포 손상을 방지하고 노화를 늦춥니다.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🩸</div>
+          <div class="benefit-name" data-i18n="benefits.iron.name">철분 흡수 촉진</div>
+          <div class="benefit-desc" data-i18n="benefits.iron.desc">식물성 철분의 흡수율을 높여 빈혈 예방에 도움을 줍니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. Food Ranking ── -->
+  <section id="ranking">
+    <div class="section-inner reveal">
+      <h2 class="section-title" data-i18n="ranking.title">🥇 비타민 C 함유 식품 TOP 8</h2>
+      <div class="ranking-list" id="ranking-list"></div>
+    </div>
+  </section>
+
+  <!-- ── 4. Calculator ── -->
+  <section id="calculator">
+    <div class="section-inner reveal">
+      <h2 class="section-title" data-i18n="calc.title">🧮 일일 권장 섭취량 계산기</h2>
+      <div class="calc-form">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label" data-i18n="calc.age">나이</label>
+            <input type="number" class="calc-input" id="calc-age" min="1" max="120" placeholder="25">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" data-i18n="calc.gender">성별</label>
+            <select class="calc-select" id="calc-gender">
+              <option value="male" data-i18n="calc.male">남성</option>
+              <option value="female" data-i18n="calc.female">여성</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label" data-i18n="calc.smoking">흡연 여부</label>
+            <select class="calc-select" id="calc-smoking">
+              <option value="no" data-i18n="calc.no">비흡연</option>
+              <option value="yes" data-i18n="calc.yes">흡연</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" data-i18n="calc.pregnant">임신/수유 (여성)</label>
+            <select class="calc-select" id="calc-pregnant">
+              <option value="no" data-i18n="calc.notApplicable">해당 없음</option>
+              <option value="pregnant" data-i18n="calc.pregnantYes">임신 중</option>
+              <option value="lactating" data-i18n="calc.lactating">수유 중</option>
+            </select>
+          </div>
+        </div>
+        <button class="calc-btn" id="calc-submit" data-i18n="calc.calculate">계산하기</button>
+      </div>
+      <div class="calc-result" id="calc-result">
+        <div class="calc-result-value" id="calc-result-value">90</div>
+        <div class="calc-result-unit" data-i18n="calc.unit">mg / 일</div>
+        <div class="calc-result-note" id="calc-result-note" data-i18n="calc.note">※ 한국영양학회 기준 권장 섭취량입니다. 개인 건강 상태에 따라 달라질 수 있으니 전문의와 상담하세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 5. Quiz ── -->
+  <section id="quiz">
+    <div class="section-inner reveal">
+      <h2 class="section-title" data-i18n="quiz.title">❓ 비타민 C 퀴즈</h2>
+      <div id="quiz-container">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button class="quiz-next" id="quiz-next" data-i18n="quiz.next">다음 문제 →</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="quiz-result-emoji" id="quiz-result-emoji"></div>
+        <div class="quiz-result-score" id="quiz-result-score"></div>
+        <div class="quiz-result-text" id="quiz-result-text"></div>
+        <button class="quiz-restart" id="quiz-restart" data-i18n="quiz.restart">다시 풀기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    &copy; 2026 Vitamin C Info
+  </footer>
+
+  <script>
+    /* =========================================================
+       Internationalisation (i18n)
+       ========================================================= */
+    var I18N = {
+      ko: {
+        'nav.home': '홈',
+        'nav.benefits': '효능',
+        'nav.ranking': '식품 랭킹',
+        'nav.calculator': '계산기',
+        'nav.quiz': '퀴즈',
+        'hero.title': '비타민 C 효능',
+        'hero.desc': '비타민 C는 강력한 <span class="highlight">항산화 작용</span>으로 면역력을 높이고, 콜라겐 합성을 도와 피부 건강을 지키며, 철분 흡수를 촉진하는 필수 영양소입니다.',
+        'hero.scroll': '↓ 아래로 스크롤하여 더 알아보세요',
+        'benefits.title': '🛡️ 비타민 C의 주요 효능',
+        'benefits.immunity.name': '면역력 강화',
+        'benefits.immunity.desc': '백혈구의 기능을 활성화하여 감기와 감염으로부터 몸을 보호합니다.',
+        'benefits.skin.name': '피부 건강',
+        'benefits.skin.desc': '콜라겐 합성을 촉진하여 탄력 있고 건강한 피부를 유지합니다.',
+        'benefits.antioxidant.name': '항산화 작용',
+        'benefits.antioxidant.desc': '활성산소를 제거하여 세포 손상을 방지하고 노화를 늦춥니다.',
+        'benefits.iron.name': '철분 흡수 촉진',
+        'benefits.iron.desc': '식물성 철분의 흡수율을 높여 빈혈 예방에 도움을 줍니다.',
+        'ranking.title': '🥇 비타민 C 함유 식품 TOP 8',
+        'calc.title': '🧮 일일 권장 섭취량 계산기',
+        'calc.age': '나이',
+        'calc.gender': '성별',
+        'calc.male': '남성',
+        'calc.female': '여성',
+        'calc.smoking': '흡연 여부',
+        'calc.no': '비흡연',
+        'calc.yes': '흡연',
+        'calc.pregnant': '임신/수유 (여성)',
+        'calc.notApplicable': '해당 없음',
+        'calc.pregnantYes': '임신 중',
+        'calc.lactating': '수유 중',
+        'calc.calculate': '계산하기',
+        'calc.unit': 'mg / 일',
+        'calc.note': '※ 한국영양학회 기준 권장 섭취량입니다. 개인 건강 상태에 따라 달라질 수 있으니 전문의와 상담하세요.',
+        'quiz.title': '❓ 비타민 C 퀴즈',
+        'quiz.next': '다음 문제 →',
+        'quiz.restart': '다시 풀기',
+        'quiz.progress': '문제 {current} / {total}',
+        'quiz.resultScore': '{score} / {total} 정답!',
+        'quiz.perfect': '완벽합니다! 비타민 C 박사시네요! 🎉',
+        'quiz.great': '훌륭해요! 비타민 C에 대해 잘 알고 계시네요!',
+        'quiz.good': '좋아요! 조금만 더 공부하면 완벽!',
+        'quiz.tryAgain': '아쉬워요! 위의 정보를 다시 읽어보세요 😊'
+      },
+      en: {
+        'nav.home': 'Home',
+        'nav.benefits': 'Benefits',
+        'nav.ranking': 'Food Ranking',
+        'nav.calculator': 'Calculator',
+        'nav.quiz': 'Quiz',
+        'hero.title': 'Vitamin C Benefits',
+        'hero.desc': 'Vitamin C is an essential nutrient with powerful <span class="highlight">antioxidant properties</span> that boosts immunity, supports collagen synthesis for healthy skin, and enhances iron absorption.',
+        'hero.scroll': '↓ Scroll down to learn more',
+        'benefits.title': '🛡️ Key Benefits of Vitamin C',
+        'benefits.immunity.name': 'Immune Boost',
+        'benefits.immunity.desc': 'Activates white blood cells to protect your body from colds and infections.',
+        'benefits.skin.name': 'Skin Health',
+        'benefits.skin.desc': 'Promotes collagen synthesis to maintain firm and healthy skin.',
+        'benefits.antioxidant.name': 'Antioxidant',
+        'benefits.antioxidant.desc': 'Eliminates free radicals to prevent cell damage and slow aging.',
+        'benefits.iron.name': 'Iron Absorption',
+        'benefits.iron.desc': 'Enhances absorption of plant-based iron, helping prevent anemia.',
+        'ranking.title': '🥇 Top 8 Vitamin C Rich Foods',
+        'calc.title': '🧮 Daily Intake Calculator',
+        'calc.age': 'Age',
+        'calc.gender': 'Gender',
+        'calc.male': 'Male',
+        'calc.female': 'Female',
+        'calc.smoking': 'Smoking',
+        'calc.no': 'Non-smoker',
+        'calc.yes': 'Smoker',
+        'calc.pregnant': 'Pregnancy (Female)',
+        'calc.notApplicable': 'N/A',
+        'calc.pregnantYes': 'Pregnant',
+        'calc.lactating': 'Lactating',
+        'calc.calculate': 'Calculate',
+        'calc.unit': 'mg / day',
+        'calc.note': '※ Based on recommended dietary allowances. Consult a healthcare professional for personalized advice.',
+        'quiz.title': '❓ Vitamin C Quiz',
+        'quiz.next': 'Next Question →',
+        'quiz.restart': 'Try Again',
+        'quiz.progress': 'Question {current} / {total}',
+        'quiz.resultScore': '{score} / {total} correct!',
+        'quiz.perfect': 'Perfect! You\'re a Vitamin C expert! 🎉',
+        'quiz.great': 'Great job! You know your Vitamin C well!',
+        'quiz.good': 'Good effort! A little more studying and you\'ll ace it!',
+        'quiz.tryAgain': 'Keep learning! Review the info above and try again 😊'
+      }
+    };
+
+    var currentLang = localStorage.getItem('vitac-lang') || 'ko';
+
+    function t(key, replacements) {
+      var text = (I18N[currentLang] && I18N[currentLang][key]) || key;
+      if (replacements) {
+        Object.keys(replacements).forEach(function (k) {
+          text = text.replace('{' + k + '}', replacements[k]);
+        });
+      }
+      return text;
+    }
+
+    function applyLanguage() {
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        var translated = t(key);
+        if (el.tagName === 'INPUT') {
+          el.placeholder = translated;
+        } else if (el.tagName === 'OPTION') {
+          el.textContent = translated;
+        } else if (translated.indexOf('<') !== -1) {
+          el.innerHTML = translated;
+        } else {
+          el.textContent = translated;
+        }
+      });
+      document.getElementById('lang-toggle').textContent = currentLang === 'ko' ? 'EN' : '한';
+      document.documentElement.lang = currentLang;
+      renderRanking();
+      if (quizState.finished) {
+        showQuizResult();
+      } else {
+        renderQuizQuestion();
+      }
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', function () {
+      currentLang = currentLang === 'ko' ? 'en' : 'ko';
+      localStorage.setItem('vitac-lang', currentLang);
+      applyLanguage();
+    });
+
+    /* =========================================================
+       Dark Mode
+       ========================================================= */
+    var savedTheme = localStorage.getItem('vitac-theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    function updateThemeIcon() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('theme-toggle').textContent = isDark ? '☀️' : '🌙';
+    }
+    updateThemeIcon();
+
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('vitac-theme', next);
+      updateThemeIcon();
+    });
+
+    /* =========================================================
+       Scroll Reveal (Intersection Observer)
+       ========================================================= */
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.closest('#ranking')) {
+            animateRankingBars();
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      revealObserver.observe(el);
+    });
+
+    /* =========================================================
+       Food Ranking Chart
+       ========================================================= */
+    var FOODS = {
+      ko: [
+        { emoji: '🌶️', name: '카카두 플럼', mg: 2907 },
+        { emoji: '🫑', name: '피망 (빨강)', mg: 190 },
+        { emoji: '🥝', name: '키위', mg: 161 },
+        { emoji: '🥦', name: '브로콜리', mg: 89 },
+        { emoji: '🍓', name: '딸기', mg: 85 },
+        { emoji: '🍊', name: '오렌지', mg: 70 },
+        { emoji: '🍋', name: '레몬', mg: 53 },
+        { emoji: '🍅', name: '토마토', mg: 23 }
+      ],
+      en: [
+        { emoji: '🌶️', name: 'Kakadu Plum', mg: 2907 },
+        { emoji: '🫑', name: 'Red Bell Pepper', mg: 190 },
+        { emoji: '🥝', name: 'Kiwi', mg: 161 },
+        { emoji: '🥦', name: 'Broccoli', mg: 89 },
+        { emoji: '🍓', name: 'Strawberry', mg: 85 },
+        { emoji: '🍊', name: 'Orange', mg: 70 },
+        { emoji: '🍋', name: 'Lemon', mg: 53 },
+        { emoji: '🍅', name: 'Tomato', mg: 23 }
+      ]
+    };
+
+    function renderRanking() {
+      var list = document.getElementById('ranking-list');
+      var foods = FOODS[currentLang] || FOODS.ko;
+      var maxMg = foods[0].mg;
+      list.innerHTML = foods.map(function (f) {
+        var pct = Math.round((f.mg / maxMg) * 100);
+        return '<div class="ranking-item">' +
+          '<span class="ranking-emoji">' + f.emoji + '</span>' +
+          '<div class="ranking-info">' +
+            '<div class="ranking-name">' + f.name + '</div>' +
+            '<div class="ranking-bar-bg"><div class="ranking-bar" data-width="' + pct + '"></div></div>' +
+          '</div>' +
+          '<span class="ranking-value">' + f.mg + ' mg</span>' +
+        '</div>';
+      }).join('');
+      if (document.querySelector('#ranking .visible')) {
+        animateRankingBars();
+      }
+    }
+
+    function animateRankingBars() {
+      setTimeout(function () {
+        document.querySelectorAll('.ranking-bar').forEach(function (bar) {
+          bar.style.width = bar.getAttribute('data-width') + '%';
+        });
+      }, 200);
+    }
+
+    /* =========================================================
+       Daily Intake Calculator
+       ========================================================= */
+    document.getElementById('calc-submit').addEventListener('click', function () {
+      var age = parseInt(document.getElementById('calc-age').value, 10);
+      var gender = document.getElementById('calc-gender').value;
+      var smoking = document.getElementById('calc-smoking').value;
+      var pregnant = document.getElementById('calc-pregnant').value;
+
+      if (!age || age < 1 || age > 120) {
+        document.getElementById('calc-age').focus();
+        return;
+      }
+
+      var mg = 0;
+
+      if (age <= 0) mg = 0;
+      else if (age <= 3) mg = 40;
+      else if (age <= 8) mg = 45;
+      else if (age <= 13) mg = 55;
+      else if (age <= 18) mg = gender === 'male' ? 75 : 65;
+      else mg = gender === 'male' ? 90 : 75;
+
+      if (smoking === 'yes' && age >= 14) mg += 35;
+      if (gender === 'female' && age >= 14) {
+        if (pregnant === 'pregnant') mg = Math.max(mg, 85);
+        if (pregnant === 'lactating') mg = Math.max(mg, 120);
+      }
+
+      document.getElementById('calc-result-value').textContent = mg;
+      document.getElementById('calc-result').classList.add('show');
+    });
+
+    /* =========================================================
+       Vitamin C Quiz
+       ========================================================= */
+    var QUIZ = {
+      ko: [
+        {
+          q: '비타민 C의 화학명은 무엇일까요?',
+          options: ['아스코르브산', '토코페롤', '레티놀', '나이아신'],
+          answer: 0,
+          explanation: '비타민 C의 화학명은 아스코르브산(Ascorbic Acid)입니다.'
+        },
+        {
+          q: '다음 중 비타민 C 함량이 가장 높은 과일은?',
+          options: ['오렌지', '딸기', '키위', '사과'],
+          answer: 2,
+          explanation: '키위 100g당 약 161mg으로 오렌지(70mg)보다 2배 이상 많습니다.'
+        },
+        {
+          q: '비타민 C는 수용성일까요, 지용성일까요?',
+          options: ['지용성', '수용성', '둘 다', '해당 없음'],
+          answer: 1,
+          explanation: '비타민 C는 수용성 비타민으로, 체내에 저장되지 않아 매일 섭취가 필요합니다.'
+        },
+        {
+          q: '성인 남성의 비타민 C 일일 권장 섭취량은?',
+          options: ['50mg', '70mg', '90mg', '120mg'],
+          answer: 2,
+          explanation: '성인 남성의 비타민 C 일일 권장 섭취량은 90mg입니다.'
+        },
+        {
+          q: '비타민 C 결핍으로 발생하는 질병은?',
+          options: ['각기병', '괴혈병', '구루병', '야맹증'],
+          answer: 1,
+          explanation: '비타민 C 결핍은 괴혈병(Scurvy)을 유발합니다.'
+        }
+      ],
+      en: [
+        {
+          q: 'What is the chemical name of Vitamin C?',
+          options: ['Ascorbic Acid', 'Tocopherol', 'Retinol', 'Niacin'],
+          answer: 0,
+          explanation: 'Vitamin C is chemically known as Ascorbic Acid.'
+        },
+        {
+          q: 'Which fruit has the highest Vitamin C content?',
+          options: ['Orange', 'Strawberry', 'Kiwi', 'Apple'],
+          answer: 2,
+          explanation: 'Kiwi contains about 161mg per 100g, more than double that of oranges (70mg).'
+        },
+        {
+          q: 'Is Vitamin C water-soluble or fat-soluble?',
+          options: ['Fat-soluble', 'Water-soluble', 'Both', 'Neither'],
+          answer: 1,
+          explanation: 'Vitamin C is water-soluble, meaning it is not stored in the body and needs daily intake.'
+        },
+        {
+          q: 'What is the recommended daily intake of Vitamin C for adult males?',
+          options: ['50mg', '70mg', '90mg', '120mg'],
+          answer: 2,
+          explanation: 'The recommended daily intake of Vitamin C for adult males is 90mg.'
+        },
+        {
+          q: 'Which disease is caused by Vitamin C deficiency?',
+          options: ['Beriberi', 'Scurvy', 'Rickets', 'Night blindness'],
+          answer: 1,
+          explanation: 'Vitamin C deficiency causes Scurvy.'
+        }
+      ]
+    };
+
+    var quizState = { current: 0, score: 0, answered: false, finished: false };
+
+    function renderQuizQuestion() {
+      var questions = QUIZ[currentLang] || QUIZ.ko;
+      if (quizState.current >= questions.length) {
+        showQuizResult();
+        return;
+      }
+      var qData = questions[quizState.current];
+      document.getElementById('quiz-progress').textContent = t('quiz.progress', { current: quizState.current + 1, total: questions.length });
+      document.getElementById('quiz-question').textContent = qData.q;
+      var optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = qData.options.map(function (opt, i) {
+        return '<button class="quiz-option" data-index="' + i + '">' + opt + '</button>';
+      }).join('');
+      document.getElementById('quiz-feedback').className = 'quiz-feedback';
+      document.getElementById('quiz-feedback').style.display = 'none';
+      document.getElementById('quiz-next').classList.remove('show');
+      document.getElementById('quiz-result').classList.remove('show');
+      document.getElementById('quiz-container').style.display = 'block';
+      quizState.answered = false;
+
+      optionsEl.querySelectorAll('.quiz-option').forEach(function (btn) {
+        btn.addEventListener('click', handleQuizAnswer);
+      });
+    }
+
+    function handleQuizAnswer(e) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      var selected = parseInt(e.target.getAttribute('data-index'), 10);
+      var questions = QUIZ[currentLang] || QUIZ.ko;
+      var qData = questions[quizState.current];
+      var isCorrect = selected === qData.answer;
+      if (isCorrect) quizState.score++;
+
+      var btns = document.querySelectorAll('.quiz-option');
+      btns.forEach(function (btn) {
+        btn.classList.add('disabled');
+        var idx = parseInt(btn.getAttribute('data-index'), 10);
+        if (idx === qData.answer) btn.classList.add('correct');
+        if (idx === selected && !isCorrect) btn.classList.add('wrong');
+      });
+
+      var fb = document.getElementById('quiz-feedback');
+      fb.textContent = qData.explanation;
+      fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
+      document.getElementById('quiz-next').classList.add('show');
+    }
+
+    document.getElementById('quiz-next').addEventListener('click', function () {
+      quizState.current++;
+      renderQuizQuestion();
+    });
+
+    function showQuizResult() {
+      quizState.finished = true;
+      document.getElementById('quiz-container').style.display = 'none';
+      var questions = QUIZ[currentLang] || QUIZ.ko;
+      var total = questions.length;
+      var score = quizState.score;
+      var pct = score / total;
+
+      var emoji = pct === 1 ? '🏆' : pct >= 0.6 ? '🎉' : pct >= 0.4 ? '💪' : '📚';
+      var msg = pct === 1 ? t('quiz.perfect') : pct >= 0.6 ? t('quiz.great') : pct >= 0.4 ? t('quiz.good') : t('quiz.tryAgain');
+
+      document.getElementById('quiz-result-emoji').textContent = emoji;
+      document.getElementById('quiz-result-score').textContent = t('quiz.resultScore', { score: score, total: total });
+      document.getElementById('quiz-result-text').textContent = msg;
+      document.getElementById('quiz-result').classList.add('show');
+    }
+
+    document.getElementById('quiz-restart').addEventListener('click', function () {
+      quizState = { current: 0, score: 0, answered: false, finished: false };
+      renderQuizQuestion();
+    });
+
+    /* =========================================================
+       Confetti on Hero Title Click
+       ========================================================= */
+    var FRUITS = ['🍊', '🍋', '🍓', '🍇', '🍉', '🍑', '🍒', '🫐', '🥝', '🍎', '🍌', '🍍'];
+    var PIECE_COUNT = 40;
+
+    document.getElementById('vitac-title').addEventListener('click', function () {
+      var rect = this.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+
+      for (var i = 0; i < PIECE_COUNT; i++) {
+        var el = document.createElement('span');
+        el.className = 'confetti-piece';
+        el.textContent = FRUITS[Math.floor(Math.random() * FRUITS.length)];
+
+        var angle = (Math.PI * 2 * i) / PIECE_COUNT + (Math.random() - 0.5) * 0.5;
+        var distance = 120 + Math.random() * 260;
+        var tx = Math.cos(angle) * distance;
+        var ty = Math.sin(angle) * distance - 80;
+        var rot = (Math.random() - 0.5) * 720;
+        var duration = 1.0 + Math.random() * 0.8;
+
+        el.style.left = cx + 'px';
+        el.style.top = cy + 'px';
+        el.style.fontSize = (1.4 + Math.random() * 1.6) + 'rem';
+        el.style.setProperty('--tx', tx + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+        el.style.setProperty('--duration', duration + 's');
+        el.style.animationDelay = (Math.random() * 0.15) + 's';
+
+        document.body.appendChild(el);
+
+        (function (elem, dur) {
+          setTimeout(function () { elem.remove(); }, (dur + 0.15) * 1000);
+        })(el, duration);
+      }
+    });
+
+    /* ── Init ── */
+    renderRanking();
+    renderQuizQuestion();
+    applyLanguage();
+  </script>
+</body>
+</html>
